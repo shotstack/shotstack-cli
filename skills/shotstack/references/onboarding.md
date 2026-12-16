@@ -57,8 +57,9 @@ e-commerce app full of product images answers question 2).
   JSON; say so.
 - Describe what they have in plain terms: a reusable template, free stage
   renders, the same JSON in production via `--env v1`, merge fields for the
-  parts that vary. Don't surface validator warnings or internal caveats
-  unless something is actually broken.
+  parts that vary.
+- Fix validator warnings before sharing. Tell the user about any that remain
+  and how they affect the video.
 - End by offering to take the next step towards what they said in the
   interview, concretely, not a generic list. They wanted a data-driven
   pipeline: offer to wire the template to their data source and render a
