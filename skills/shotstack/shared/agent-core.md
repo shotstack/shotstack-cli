@@ -69,7 +69,15 @@ For test renders without your own assets, use the placeholder library at <https:
 
 ## Clips that overlap on one track
 
-Clips on one track can play at the same time, so a title, a price and a button can share a track. The clip that starts later draws on top. Clips that start together stack in list order, with the last one on top. List a track's clips in start order: Studio's preview stacks them by list order alone.
+Clips on one track can play at the same time, so a title, a price and a button can share a track.
+
+**Tracks are layers. The first track in the list is in front.**
+
+**Clips on a track are a sequence. Each new clip appears over the one before it**, so a clip can fade in over the one that's ending.
+
+If two clips on a track start together, the one listed last is on top. To choose which clip is in front, put them on separate tracks.
+
+List a track's clips in start order: Studio's preview stacks them by list order alone.
 
 Use separate tracks when:
 
