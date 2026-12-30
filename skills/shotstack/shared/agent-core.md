@@ -67,30 +67,19 @@ All asset `src` URLs must be publicly accessible HTTPS. **No local file paths, n
 
 For test renders without your own assets, use the placeholder library at <https://shotstack-assets.s3.amazonaws.com/> — see `references/asset-library.md`.
 
-## Don't overlap clips on the same track
+## Clips that overlap on one track
 
-Clips on the same track must not have overlapping `start`/`length` ranges — overlapping clips flicker because the engine can't decide which to display. **Anything visible at the same time goes on a separate track.** This is the most common structural mistake.
+Clips on one track can play at the same time, so a title, a price and a button can share a track. The clip that starts later draws on top. Clips that start together stack in list order, with the last one on top. List a track's clips in start order: Studio's preview stacks them by list order alone.
 
-```jsonc
-// WRONG — three simultaneous end-card lines on ONE track (all overlap 8.0–11.0)
-{ "clips": [
-  { "asset": { "type": "rich-text", "text": "TITLE" },    "start": 8.0, "length": 3 },
-  { "asset": { "type": "rich-text", "text": "$395" },     "start": 8.0, "length": 3 },
-  { "asset": { "type": "rich-text", "text": "SHOP NOW" }, "start": 8.0, "length": 3 }
-] }
+Use separate tracks when:
 
-// RIGHT — one track each
-"tracks": [
-  { "clips": [ { "asset": { "type": "rich-text", "text": "TITLE" },    "start": 8.0, "length": 3 } ] },
-  { "clips": [ { "asset": { "type": "rich-text", "text": "$395" },     "start": 8.0, "length": 3 } ] },
-  { "clips": [ { "asset": { "type": "rich-text", "text": "SHOP NOW" }, "start": 8.0, "length": 3 } ] }
-]
-```
+- you want a different stacking order, such as a title that starts before the footage behind it
+- the track has a `luma` matte, which masks only the top clip at any moment
 
-Sequential clips (one finishes, the next starts) **can** share a track — `"start": "auto"` chains them. A cross-fade needs two tracks: start the incoming clip on the track above `d` seconds before the outgoing clip ends, with a `transition.in` lasting `d` (`fade` 1 s, `fadeFast` 0.5 s, `fadeSlow` 2 s), and leave the outgoing clip at full opacity.
+`"start": "auto"` chains clips so each starts as the one before it ends. To cross-fade, start the incoming clip `d` seconds before the outgoing clip ends, after it on the same track or on the track above. Give it a `transition.in` lasting `d` (`fade` 1 s, `fadeFast` 0.5 s, `fadeSlow` 2 s), and leave the outgoing clip at full opacity.
 
 <!-- surface:cli -->
-**Validate before you render:** `shotstack validate <file>` catches same-track overlaps — plus unloaded fonts, non-public `src` URLs, and wrong property names/enums — offline, no API key, no credits.
+**Validate before you render:** `shotstack validate <file>` catches unloaded fonts, non-public `src` URLs, and wrong property names/enums — offline, no API key, no credits.
 <!-- /surface -->
 
 ## Clip motion & rich-text fields (cheatsheet)
