@@ -41,7 +41,7 @@ There are two kinds of motion. **Built-in motion** (clip transitions, effects an
 
 ### Transitions
 
-A transition runs inside its clip: a 1 s `fade` in takes the clip's first second, and a `transition.out` takes its last. To cross-fade, start the incoming clip on the track above `d` seconds before the outgoing clip ends and give it a `transition.in` lasting `d`; leave the outgoing clip at full opacity.
+A transition runs inside its clip: a 1 s `fade` in takes the clip's first second, and a `transition.out` takes its last. To cross-fade, start the incoming clip `d` seconds before the outgoing clip ends, after it on the same track or on the track above, and give it a `transition.in` lasting `d`; leave the outgoing clip at full opacity.
 
 | Transition | Seconds (`Slow` / `Fast`) | Motion |
 |---|---|---|

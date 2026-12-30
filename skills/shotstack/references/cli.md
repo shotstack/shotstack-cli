@@ -35,7 +35,7 @@ Resolution precedence: **`SHOTSTACK_API_KEY` env var → saved key for the targe
 ## Quickstart
 
 ```sh
-# 1 — Validate offline. Schema + same-track overlaps + fonts + URLs. No key, no credits.
+# 1 — Validate offline. Schema + fonts + URLs. No key, no credits.
 shotstack validate template.json
 
 # 2 — Preview in the browser. The DEFAULT next step: no key, no credits; a human hits Render.
